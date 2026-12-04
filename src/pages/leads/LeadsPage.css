@@ -1,0 +1,40 @@
+/* LeadsPage.css — segue padrão visual do OrdersPage.css existente */
+.leads-page { padding: 24px; max-width: 1200px; margin: 0 auto; }
+.leads-page h1 { font-size: 24px; font-weight: 700; color: #1a1a1a; margin: 0 0 24px; }
+
+.leads-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 28px; }
+.kpi-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 20px; }
+.kpi-card .kpi-label { font-size: 12px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+.kpi-card .kpi-value { font-size: 28px; font-weight: 700; color: #1a1a1a; }
+.kpi-card .kpi-sub { font-size: 12px; color: #9ca3af; margin-top: 4px; }
+
+.leads-filters { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; align-items: center; }
+.leads-filters select,
+.leads-filters input { padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; background: #fff; color: #374151; }
+.leads-filters select:focus,
+.leads-filters input:focus { outline: none; border-color: #c9a96e; box-shadow: 0 0 0 2px rgba(201,169,110,0.15); }
+
+.leads-table-wrap { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; }
+.leads-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.leads-table th { background: #f9fafb; padding: 12px 16px; text-align: left; font-weight: 600; color: #374151; border-bottom: 1px solid #e5e7eb; white-space: nowrap; }
+.leads-table td { padding: 12px 16px; border-bottom: 1px solid #f3f4f6; color: #374151; vertical-align: middle; }
+.leads-table tr:last-child td { border-bottom: none; }
+.leads-table tr:hover td { background: #fafafa; }
+
+.status-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.status-badge.pending    { background: #fef3c7; color: #92400e; }
+.status-badge.confirmed  { background: #d1fae5; color: #065f46; }
+.status-badge.converted  { background: #dbeafe; color: #1e40af; }
+.status-badge.unsubscribed { background: #f3f4f6; color: #6b7280; }
+.status-badge.bounced    { background: #fee2e2; color: #991b1b; }
+
+.leads-pagination { display: flex; justify-content: flex-end; gap: 8px; padding: 16px; }
+.leads-pagination button { padding: 6px 14px; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; cursor: pointer; font-size: 13px; }
+.leads-pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
+.leads-pagination button:hover:not(:disabled) { background: #f9fafb; border-color: #c9a96e; }
+
+.leads-empty { text-align: center; padding: 60px 20px; color: #9ca3af; }
+.leads-loading { text-align: center; padding: 40px; color: #9ca3af; }
+
+.btn-view { padding: 4px 12px; border: 1px solid #c9a96e; border-radius: 5px; background: transparent; color: #c9a96e; cursor: pointer; font-size: 12px; font-weight: 600; }
+.btn-view:hover { background: #c9a96e; color: #fff; }

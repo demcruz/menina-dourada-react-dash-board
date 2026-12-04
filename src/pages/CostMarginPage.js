@@ -1,7 +1,55 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import AppShell from '../components/layout/AppShell';
 import { getProducts } from '../api/productService';
 import './CostMarginPage.css';
+
+/**
+ * Formata um número para moeda brasileira (ex: 6 → "6,00", 25.5 → "25,50")
+ */
+const formatBRL = (value) => {
+  const num = typeof value === 'number' ? value : parseFloat(value) || 0;
+  return num.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+};
+
+/**
+ * Converte string formatada em BRL de volta para número (ex: "6,00" → 6, "1.250,99" → 1250.99)
+ */
+const parseBRL = (str) => {
+  if (!str) return 0;
+  const cleaned = str.replace(/\./g, '').replace(',', '.');
+  return parseFloat(cleaned) || 0;
+};
+
+/**
+ * Hook para input de moeda BRL.
+ * Retorna [valorNumérico, displayString, onChangeHandler, onBlurHandler]
+ */
+const useCurrencyInput = (initial) => {
+  const [numValue, setNumValue] = useState(initial);
+  const [display, setDisplay] = useState(formatBRL(initial));
+
+  const onChange = useCallback((e) => {
+    // Permite digitar livremente, só aceita dígitos, vírgula e ponto
+    const raw = e.target.value;
+    setDisplay(raw);
+    // Atualiza o valor numérico em tempo real para os cálculos
+    const parsed = parseBRL(raw);
+    setNumValue(parsed);
+  }, []);
+
+  const onBlur = useCallback(() => {
+    // Ao sair do campo, formata bonito
+    setDisplay(formatBRL(numValue));
+  }, [numValue]);
+
+  // Sync externo (ex: ao carregar do localStorage)
+  const setValue = useCallback((v) => {
+    setNumValue(v);
+    setDisplay(formatBRL(v));
+  }, []);
+
+  return [numValue, display, onChange, onBlur, setValue];
+};
 
 const DEFAULT_COSTS = {
   taxaPix: 2.00,
@@ -17,10 +65,10 @@ const DEFAULT_COSTS = {
 };
 
 const CostMarginPage = () => {
-  // Custos fixos
-  const [taxaPix, setTaxaPix] = useState(DEFAULT_COSTS.taxaPix);
-  const [custoAnuncios, setCustoAnuncios] = useState(DEFAULT_COSTS.custoAnuncios);
-  const [embalagem, setEmbalagem] = useState(DEFAULT_COSTS.embalagem);
+  // Custos fixos (moeda)
+  const [taxaPix, taxaPixDisplay, onTaxaPixChange, onTaxaPixBlur, setTaxaPix] = useCurrencyInput(DEFAULT_COSTS.taxaPix);
+  const [custoAnuncios, custoAnunciosDisplay, onCustoAnunciosChange, onCustoAnunciosBlur, setCustoAnuncios] = useCurrencyInput(DEFAULT_COSTS.custoAnuncios);
+  const [embalagem, embalagemDisplay, onEmbalagemChange, onEmbalagemBlur, setEmbalagem] = useCurrencyInput(DEFAULT_COSTS.embalagem);
   
   // Percentuais
   const [reservaImprevistos, setReservaImprevistos] = useState(DEFAULT_COSTS.reservaImprevistos);
@@ -33,9 +81,9 @@ const CostMarginPage = () => {
   const [bloquearAbaixoMinima, setBloquearAbaixoMinima] = useState(DEFAULT_COSTS.bloquearAbaixoMinima);
   const [exigirConfirmacaoAlerta, setExigirConfirmacaoAlerta] = useState(DEFAULT_COSTS.exigirConfirmacaoAlerta);
   
-  // Simulador
-  const [custoProduto, setCustoProduto] = useState(25);
-  const [precoVenda, setPrecoVenda] = useState(109);
+  // Simulador (moeda)
+  const [custoProduto, custoProdutoDisplay, onCustoProdutoChange, onCustoProdutoBlur] = useCurrencyInput(25);
+  const [precoVenda, precoVendaDisplay, onPrecoVendaChange, onPrecoVendaBlur] = useCurrencyInput(109);
   
   // Produtos
   const [products, setProducts] = useState([]);
@@ -61,7 +109,7 @@ const CostMarginPage = () => {
         console.error('Erro ao carregar configurações:', e);
       }
     }
-  }, []);
+  }, [setTaxaPix, setCustoAnuncios, setEmbalagem]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Salva configurações
   useEffect(() => {
@@ -91,7 +139,7 @@ const CostMarginPage = () => {
   // Cálculo do simulador
   const impostoEfetivo = simularImposto ? (impostoVenda || 5) : impostoVenda;
   
-  const calcularMargem = (custo, preco) => {
+  const calcularMargem = useCallback((custo, preco) => {
     if (!preco || preco <= 0) return { custoTotal: 0, lucro: 0, margem: 0 };
     
     const custosFixos = taxaPix + custoAnuncios + embalagem;
@@ -101,11 +149,11 @@ const CostMarginPage = () => {
     const margem = (lucro / preco) * 100;
     
     return { custoTotal, lucro, margem };
-  };
+  }, [taxaPix, custoAnuncios, embalagem, reservaImprevistos, impostoEfetivo]);
 
   const simulacao = useMemo(() => {
     return calcularMargem(custoProduto, precoVenda);
-  }, [custoProduto, precoVenda, taxaPix, custoAnuncios, embalagem, reservaImprevistos, impostoEfetivo]);
+  }, [custoProduto, precoVenda, calcularMargem]);
 
   const getMargemStatus = (margem) => {
     if (margem >= margemIdeal) return { color: 'green', label: 'Margem saudável para escalar anúncios', icon: '🟢' };
@@ -135,7 +183,7 @@ const CostMarginPage = () => {
     });
 
     return { abaixoMinima, emAtencao, saudaveis };
-  }, [products, taxaPix, custoAnuncios, embalagem, reservaImprevistos, impostoEfetivo, margemMinima, margemIdeal]);
+  }, [products, calcularMargem, margemMinima, margemIdeal]);
 
   return (
     <AppShell
@@ -154,30 +202,33 @@ const CostMarginPage = () => {
               <div className="form-group-cost">
                 <label>Taxa PIX (R$)</label>
                 <input
-                  type="number"
-                  step="0.01"
-                  value={taxaPix}
-                  onChange={(e) => setTaxaPix(parseFloat(e.target.value) || 0)}
+                  type="text"
+                  inputMode="decimal"
+                  value={taxaPixDisplay}
+                  onChange={onTaxaPixChange}
+                  onBlur={onTaxaPixBlur}
                 />
                 <span className="field-hint">Cobrança fixa por transação</span>
               </div>
               <div className="form-group-cost">
                 <label>Custo médio de anúncios (R$)</label>
                 <input
-                  type="number"
-                  step="0.01"
-                  value={custoAnuncios}
-                  onChange={(e) => setCustoAnuncios(parseFloat(e.target.value) || 0)}
+                  type="text"
+                  inputMode="decimal"
+                  value={custoAnunciosDisplay}
+                  onChange={onCustoAnunciosChange}
+                  onBlur={onCustoAnunciosBlur}
                 />
                 <span className="field-hint">Média estimada por venda</span>
               </div>
               <div className="form-group-cost">
                 <label>Embalagem média (R$)</label>
                 <input
-                  type="number"
-                  step="0.01"
-                  value={embalagem}
-                  onChange={(e) => setEmbalagem(parseFloat(e.target.value) || 0)}
+                  type="text"
+                  inputMode="decimal"
+                  value={embalagemDisplay}
+                  onChange={onEmbalagemChange}
+                  onBlur={onEmbalagemBlur}
                 />
                 <span className="field-hint">Opcional</span>
               </div>
@@ -241,19 +292,21 @@ const CostMarginPage = () => {
               <div className="form-group-cost">
                 <label>Custo do produto (R$)</label>
                 <input
-                  type="number"
-                  step="0.01"
-                  value={custoProduto}
-                  onChange={(e) => setCustoProduto(parseFloat(e.target.value) || 0)}
+                  type="text"
+                  inputMode="decimal"
+                  value={custoProdutoDisplay}
+                  onChange={onCustoProdutoChange}
+                  onBlur={onCustoProdutoBlur}
                 />
               </div>
               <div className="form-group-cost">
                 <label>Preço de venda (R$)</label>
                 <input
-                  type="number"
-                  step="0.01"
-                  value={precoVenda}
-                  onChange={(e) => setPrecoVenda(parseFloat(e.target.value) || 0)}
+                  type="text"
+                  inputMode="decimal"
+                  value={precoVendaDisplay}
+                  onChange={onPrecoVendaChange}
+                  onBlur={onPrecoVendaBlur}
                 />
               </div>
             </div>
@@ -261,16 +314,16 @@ const CostMarginPage = () => {
             <div className="simulator-results">
               <div className="result-item">
                 <span className="result-label">Custo total estimado:</span>
-                <span className="result-value">R$ {simulacao.custoTotal.toFixed(2)}</span>
+                <span className="result-value">R$ {formatBRL(simulacao.custoTotal)}</span>
               </div>
               <div className="result-item">
                 <span className="result-label">Lucro por venda:</span>
-                <span className="result-value highlight">R$ {simulacao.lucro.toFixed(2)}</span>
+                <span className="result-value highlight">R$ {formatBRL(simulacao.lucro)}</span>
               </div>
               <div className="result-item">
                 <span className="result-label">Margem:</span>
                 <span className={`result-value margin-${margemStatus.color}`}>
-                  {simulacao.margem.toFixed(1)}%
+                  {simulacao.margem.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
                 </span>
               </div>
             </div>

@@ -1,0 +1,602 @@
+{
+  "schemaVersion": 1,
+  "quizzes": [
+    {
+      "id": "biquini",
+      "version": "2026-12-v1",
+      "category": "biquinis",
+      "categoryLabel": "biquínis",
+      "categoryUrl": "/produtos?categoria=biquinis",
+      "title": "Meu biquíni ideal",
+      "recommendationsTitle": "Biquínis que combinam com você",
+      "sizeQuestionId": "tamanho",
+      "questions": [
+        {
+          "id": "modelo",
+          "title": "Qual modelo de biquíni você prefere?",
+          "tieBreakPriority": 3,
+          "options": [
+            { "id": "cortininha", "label": "Cortininha", "emoji": "👙", "profileWeights": { "marquinha": 2 }, "match": { "keywords": ["cortininha"] }, "tip": "O top cortininha desliza na alça, então dá para ajustar a largura e a posição do triângulo." },
+            { "id": "cintura_alta", "label": "Cintura alta", "emoji": "🩲", "profileWeights": { "conforto": 2 }, "match": { "keywords": ["cintura alta", "hot pant"] }, "tip": "A calcinha de cintura alta cobre mais o quadril e fica firme no lugar durante o dia todo." },
+            { "id": "tomara_que_caia", "label": "Tomara que caia", "emoji": "🎀", "profileWeights": { "elegancia": 2 }, "match": { "keywords": ["tomara que caia"] }, "tip": "O tomara que caia evita marquinha de alça nos ombros e combina com looks mais elegantes." },
+            { "id": "top_sustentacao", "label": "Top com sustentação", "emoji": "💪", "profileWeights": { "sustentacao": 2 }, "match": { "keywords": ["bojo", "sustentacao"] }, "tip": "Para mais firmeza, procure na descrição do produto por bojo e alças mais largas." },
+            { "id": "descobrir", "label": "Quero descobrir", "emoji": "✨", "profileWeights": {}, "match": {} }
+          ]
+        },
+        {
+          "id": "valor",
+          "title": "O que você mais valoriza?",
+          "tieBreakPriority": 2,
+          "options": [
+            { "id": "conforto", "label": "Conforto", "emoji": "🌿", "profileWeights": { "conforto": 2 }, "match": { "keywords": ["conforto", "confortavel"] } },
+            { "id": "marquinha", "label": "Marquinha de sol", "emoji": "☀️", "profileWeights": { "marquinha": 2 }, "match": { "keywords": ["marquinha", "fio dental", "cortininha"] } },
+            { "id": "sustentacao", "label": "Sustentação", "emoji": "🛡️", "profileWeights": { "sustentacao": 2 }, "match": { "keywords": ["bojo", "sustentacao"] } },
+            { "id": "elegancia", "label": "Elegância", "emoji": "💎", "profileWeights": { "elegancia": 2 }, "match": { "keywords": ["elegante", "sofisticad", "argola"] } }
+          ]
+        },
+        {
+          "id": "local",
+          "title": "Onde pretende utilizar?",
+          "tieBreakPriority": 0,
+          "options": [
+            { "id": "praia", "label": "Praia", "emoji": "🏖️", "profileWeights": { "marquinha": 1 }, "match": {}, "tip": "Depois da praia, enxágue a peça em água doce e deixe secar à sombra." },
+            { "id": "piscina", "label": "Piscina", "emoji": "🏊‍♀️", "profileWeights": { "conforto": 1 }, "match": {}, "tip": "Depois da piscina, enxágue a peça em água corrente para tirar o cloro." },
+            { "id": "viagem", "label": "Viagem de férias", "emoji": "✈️", "profileWeights": { "elegancia": 1 }, "match": { "keywords": ["viage"] }, "tip": "Em viagens, peças que combinam entre si rendem mais looks com menos bagagem." },
+            { "id": "clube", "label": "Clube", "emoji": "🎾", "profileWeights": { "sustentacao": 1 }, "match": {}, "tip": "No clube, uma canga ou saída de praia ajuda a circular com conforto fora da piscina." }
+          ]
+        },
+        {
+          "id": "cores",
+          "title": "Qual sua preferência de cores?",
+          "tieBreakPriority": 1,
+          "options": [
+            { "id": "neutras", "label": "Neutras", "emoji": "🤍", "profileWeights": { "elegancia": 1 }, "match": { "colorFamily": "neutras" }, "tip": "Preto e tons neutros combinam com qualquer canga ou saída de praia." },
+            { "id": "vibrantes", "label": "Vibrantes", "emoji": "🌈", "profileWeights": { "marquinha": 1 }, "match": { "colorFamily": "vibrantes" }, "tip": "Cores vibrantes ficam lindas com acessórios dourados e uma canga em tom neutro." },
+            { "id": "estampadas", "label": "Estampadas", "emoji": "🌺", "profileWeights": { "marquinha": 1 }, "match": { "colorFamily": "estampadas" }, "tip": "Com estampa, aposte em acessórios simples e uma canga lisa ou de uma cor só." },
+            { "id": "terrosos", "label": "Tons terrosos", "emoji": "🍂", "profileWeights": { "conforto": 1 }, "match": { "colorFamily": "terrosos" }, "tip": "Tons terrosos combinam com dourado, palha e branco." }
+          ]
+        },
+        {
+          "id": "tamanho",
+          "title": "Qual tamanho costuma vestir?",
+          "tieBreakPriority": 0,
+          "options": [
+            { "id": "P", "label": "P", "profileWeights": {}, "match": { "size": "P" } },
+            { "id": "M", "label": "M", "profileWeights": {}, "match": { "size": "M" } },
+            { "id": "G", "label": "G", "profileWeights": {}, "match": { "size": "G" } },
+            { "id": "GG", "label": "GG", "profileWeights": {}, "match": { "size": "GG" } },
+            { "id": "duvida", "label": "Tenho dúvidas", "emoji": "📏", "profileWeights": {}, "match": {} }
+          ]
+        }
+      ],
+      "profiles": [
+        {
+          "id": "marquinha",
+          "emoji": "☀️",
+          "title": "Marquinha Perfeita",
+          "description": "Você gosta de aproveitar o sol e ver o resultado na pele. Modelos que ajustam o top e a calcinha ajudam a desenhar a marquinha do jeito que você quer.",
+          "tips": [
+            "O top cortininha permite ajustar a largura do triângulo, o que ajuda a controlar o desenho da marquinha.",
+            "Para manter a marquinha uniforme, use o mesmo modelo nos primeiros dias de sol.",
+            "Mesmo buscando marquinha, use protetor solar e reaplique a cada duas horas e depois de entrar na água.",
+            "Compare a largura das laterais da calcinha nas fotos do produto: laterais finas marcam menos o quadril."
+          ]
+        },
+        {
+          "id": "conforto",
+          "emoji": "🌿",
+          "title": "Conforto com Estilo",
+          "description": "Para você, biquíni bom é aquele que você esquece que está usando. A prioridade são modelagens que acompanham o corpo sem apertar.",
+          "tips": [
+            "Se você gosta de mais cobertura, prefira laterais mais largas e calcinha de cintura mais alta.",
+            "Confira a tabela de medidas: biquíni apertado marca e incomoda, e largo demais sai do lugar.",
+            "Leia a composição do tecido na descrição do produto antes de escolher.",
+            "Escolha cores que você gosta de usar todo dia: conforto também é se sentir bem com o look."
+          ]
+        },
+        {
+          "id": "sustentacao",
+          "emoji": "💪",
+          "title": "Sustentação e Segurança",
+          "description": "Você quer liberdade para nadar, brincar e se movimentar sem se preocupar com o top. O segredo está na estrutura da parte de cima.",
+          "tips": [
+            "Procure na descrição do produto por bojo e alças mais largas: são esses detalhes que dão firmeza.",
+            "Use a medida do busto como referência principal para escolher o top.",
+            "Ao provar, levante os braços e se abaixe: o top deve continuar no lugar.",
+            "Para dias de muito movimento, deixe as amarrações bem firmes antes de entrar na água."
+          ]
+        },
+        {
+          "id": "elegancia",
+          "emoji": "✨",
+          "title": "Elegância Solar",
+          "description": "Você gosta de peças que vão da areia ao almoço no quiosque. Cores marcantes, detalhes e bom acabamento fazem a diferença no seu look.",
+          "tips": [
+            "Detalhes como argolas e aplicações valorizam o look e combinam com uma canga amarrada como saia.",
+            "Uma única cor forte ou tons neutros deixam o visual sofisticado e fácil de combinar.",
+            "Leve uma canga ou saída de praia para circular com conforto fora da areia.",
+            "Acessórios dourados combinam com quase todas as cores de biquíni."
+          ]
+        }
+      ],
+      "crossSell": { "categories": ["cangas"], "max": 2, "title": "Complete o look com uma canga" },
+      "fullGuide": {
+        "sections": [
+          {
+            "title": "Cuidados para sua peça durar mais",
+            "items": [
+              "Enxágue em água fria logo depois do uso.",
+              "Lave à mão com sabão neutro, sem esfregar com força.",
+              "Seque à sombra, de preferência na horizontal.",
+              "Evite secadora, ferro de passar e alvejante."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "maio",
+      "version": "2026-12-v1",
+      "category": "maios",
+      "categoryLabel": "maiôs",
+      "categoryUrl": "/produtos?categoria=maios",
+      "title": "Meu maiô ideal",
+      "recommendationsTitle": "Maiôs que combinam com você",
+      "sizeQuestionId": "tamanho",
+      "questions": [
+        {
+          "id": "estilo",
+          "title": "Qual estilo você prefere?",
+          "tieBreakPriority": 3,
+          "options": [
+            { "id": "classico", "label": "Clássico", "emoji": "🤍", "profileWeights": { "classica": 2 }, "match": { "keywords": ["classic", "basic", "atemporal"] }, "tip": "Maiôs clássicos atravessam várias temporadas e combinam com qualquer canga." },
+            { "id": "decotado", "label": "Decotado", "emoji": "💃", "profileWeights": { "glamour": 2 }, "match": { "keywords": ["decote", "decotad"] }, "tip": "Decotes valorizam colo e ombros; acessórios no pescoço completam o visual." },
+            { "id": "recortes", "label": "Com recortes", "emoji": "🔥", "profileWeights": { "moderna": 2 }, "match": { "keywords": ["recorte", "engana mamae", "vazad"] }, "tip": "Recortes desenham a silhueta e mudam o formato da marquinha." },
+            { "id": "esportivo", "label": "Esportivo", "emoji": "🏊‍♀️", "profileWeights": { "ativa": 2 }, "match": { "keywords": ["esportiv"] }, "tip": "Modelos esportivos priorizam alças firmes e poucas amarrações." },
+            { "id": "descobrir", "label": "Quero descobrir", "emoji": "✨", "profileWeights": {}, "match": {} }
+          ]
+        },
+        {
+          "id": "prioridade",
+          "title": "Qual sua prioridade?",
+          "tieBreakPriority": 2,
+          "options": [
+            { "id": "conforto", "label": "Conforto", "emoji": "🌿", "profileWeights": { "classica": 2 }, "match": { "keywords": ["confort"] } },
+            { "id": "sustentacao", "label": "Sustentação", "emoji": "🛡️", "profileWeights": { "ativa": 2 }, "match": { "keywords": ["bojo", "sustentacao"] } },
+            { "id": "elegancia", "label": "Elegância", "emoji": "💎", "profileWeights": { "glamour": 2 }, "match": { "keywords": ["elegan", "sofisticad", "detalhe dourado", "um ombro"] } },
+            { "id": "liberdade", "label": "Liberdade de movimento", "emoji": "🌊", "profileWeights": { "ativa": 2 }, "match": { "keywords": ["elastic", "elastano"] } }
+          ]
+        },
+        {
+          "id": "local",
+          "title": "Onde pretende utilizar?",
+          "tieBreakPriority": 0,
+          "options": [
+            { "id": "praia", "label": "Praia", "emoji": "🏖️", "profileWeights": { "glamour": 1 }, "match": {}, "tip": "Depois da praia, enxágue o maiô em água doce e deixe secar à sombra." },
+            { "id": "piscina", "label": "Piscina", "emoji": "🏊‍♀️", "profileWeights": { "classica": 1 }, "match": {}, "tip": "Depois da piscina, enxágue o maiô em água corrente para tirar o cloro." },
+            { "id": "resort", "label": "Resort", "emoji": "🌴", "profileWeights": { "glamour": 1 }, "match": {}, "tip": "No resort, o maiô vira look completo com uma canga amarrada como saia longa." },
+            { "id": "atividades", "label": "Atividades aquáticas", "emoji": "🤿", "profileWeights": { "ativa": 1 }, "match": {}, "tip": "Para atividades na água, prefira modelos com alças firmes e sem muitas amarrações." }
+          ]
+        },
+        {
+          "id": "cores",
+          "title": "Quais cores prefere?",
+          "tieBreakPriority": 1,
+          "options": [
+            { "id": "neutras", "label": "Neutras", "emoji": "🤍", "profileWeights": { "classica": 1 }, "match": { "colorFamily": "neutras" }, "tip": "Maiô neutro é fácil de combinar com cangas estampadas." },
+            { "id": "vibrantes", "label": "Vibrantes", "emoji": "🌈", "profileWeights": { "glamour": 1 }, "match": { "colorFamily": "vibrantes" }, "tip": "Cores vibrantes pedem acessórios simples para a peça ser o destaque." },
+            { "id": "estampadas", "label": "Estampadas", "emoji": "🌺", "profileWeights": { "moderna": 1 }, "match": { "colorFamily": "estampadas" }, "tip": "Maiô estampado combina com canga lisa na cor mais forte da estampa." },
+            { "id": "terrosos", "label": "Tons terrosos", "emoji": "🍂", "profileWeights": { "classica": 1 }, "match": { "colorFamily": "terrosos" }, "tip": "Tons terrosos combinam com dourado, palha e branco." }
+          ]
+        },
+        {
+          "id": "tamanho",
+          "title": "Qual tamanho costuma vestir?",
+          "tieBreakPriority": 0,
+          "options": [
+            { "id": "P", "label": "P", "profileWeights": {}, "match": { "size": "P" } },
+            { "id": "M", "label": "M", "profileWeights": {}, "match": { "size": "M" } },
+            { "id": "G", "label": "G", "profileWeights": {}, "match": { "size": "G" } },
+            { "id": "GG", "label": "GG", "profileWeights": {}, "match": { "size": "GG" } },
+            { "id": "duvida", "label": "Tenho dúvidas", "emoji": "📏", "profileWeights": {}, "match": {} }
+          ]
+        }
+      ],
+      "profiles": [
+        {
+          "id": "classica",
+          "emoji": "🤍",
+          "title": "Clássica Atemporal",
+          "description": "Você valoriza peças que não saem de moda e funcionam em qualquer ocasião. Um bom maiô clássico vale por muitos verões.",
+          "tips": [
+            "Cores sólidas, como preto e azul, são fáceis de combinar com cangas estampadas.",
+            "Observe o decote e as alças nas fotos: são eles que deixam o maiô mais discreto ou mais marcante.",
+            "Guarde o maiô seco e longe do sol direto para preservar a cor.",
+            "Um maiô clássico com uma canga vira look para almoço na praia."
+          ]
+        },
+        {
+          "id": "glamour",
+          "emoji": "✨",
+          "title": "Glamour e Elegância",
+          "description": "Você gosta de chamar atenção com sofisticação. Detalhes, recortes de ombro e acabamento caprichado fazem parte do seu estilo.",
+          "tips": [
+            "Detalhes metálicos pedem acessórios na mesma cor, como brincos dourados.",
+            "Combine com uma canga amarrada como saia longa para ir da piscina ao almoço.",
+            "Um maiô marcante pede acessórios simples: deixe a peça ser o destaque.",
+            "Modelos de um ombro só ficam lindos com cabelo preso."
+          ]
+        },
+        {
+          "id": "moderna",
+          "emoji": "🔥",
+          "title": "Recortes Modernos",
+          "description": "Você gosta de peças com personalidade e recortes que desenham a silhueta.",
+          "tips": [
+            "Recortes mudam o desenho da marquinha: escolha pensando onde você quer marcar.",
+            "Amarrações laterais permitem ajustar o caimento; confira na descrição se o modelo tem esse ajuste.",
+            "Combine com uma saída leve para não esconder o desenho do maiô.",
+            "Tons fortes destacam os recortes; tons neutros deixam o visual mais discreto."
+          ]
+        },
+        {
+          "id": "ativa",
+          "emoji": "🌊",
+          "title": "Livre para se Mover",
+          "description": "Você quer nadar, jogar e brincar sem ficar ajustando a peça. Firmeza e segurança vêm antes de tudo.",
+          "tips": [
+            "Procure na descrição do produto por bojo e alças firmes: eles ajudam a manter tudo no lugar.",
+            "Teste o caimento levantando os braços e agachando: o maiô não deve escorregar.",
+            "Para atividades na água, modelos com poucas amarrações dão mais segurança.",
+            "Use a tabela de medidas para conferir busto e quadril antes de escolher o tamanho."
+          ]
+        }
+      ],
+      "crossSell": { "categories": ["cangas"], "max": 2, "title": "Complete o look com uma canga" },
+      "fullGuide": {
+        "sections": [
+          {
+            "title": "Cuidados para seu maiô durar mais",
+            "items": [
+              "Enxágue em água fria logo depois do uso.",
+              "Lave à mão com sabão neutro, sem torcer.",
+              "Seque à sombra, de preferência na horizontal.",
+              "Evite secadora, ferro de passar e alvejante."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fitness",
+      "version": "2026-12-v1",
+      "category": "fitness",
+      "categoryLabel": "moda fitness",
+      "categoryUrl": "/produtos?categoria=fitness",
+      "title": "Meu estilo fitness",
+      "recommendationsTitle": "Looks fitness que combinam com você",
+      "sizeQuestionId": "tamanho",
+      "questions": [
+        {
+          "id": "atividade",
+          "title": "Qual atividade você pratica?",
+          "tieBreakPriority": 3,
+          "options": [
+            { "id": "musculacao", "label": "Musculação", "emoji": "🏋️‍♀️", "profileWeights": { "forca": 2 }, "match": { "keywords": ["academia", "treino"] }, "tip": "Na musculação, peças firmes evitam ajustes entre uma série e outra." },
+            { "id": "corrida", "label": "Corrida", "emoji": "🏃‍♀️", "profileWeights": { "movimento": 2 }, "match": { "keywords": ["corrida"] }, "tip": "Para correr, o top precisa segurar bem no impacto." },
+            { "id": "pilates", "label": "Pilates ou yoga", "emoji": "🧘‍♀️", "profileWeights": { "equilibrio": 2 }, "match": { "keywords": ["pilates", "yoga"] }, "tip": "Em posturas invertidas, cintura alta e top justo evitam que a roupa saia do lugar." },
+            { "id": "caminhada", "label": "Caminhada", "emoji": "🚶‍♀️", "profileWeights": { "equilibrio": 2 }, "match": { "keywords": ["caminhada"] }, "tip": "Para caminhar, bolsos ajudam a levar celular e chave sem bolsa." },
+            { "id": "outras", "label": "Outras atividades", "emoji": "🤸‍♀️", "profileWeights": { "estilo": 1 }, "match": {} }
+          ]
+        },
+        {
+          "id": "peca",
+          "title": "Qual peça procura?",
+          "tieBreakPriority": 1,
+          "options": [
+            { "id": "legging", "label": "Legging", "emoji": "👖", "profileWeights": { "movimento": 1 }, "match": { "keywords": ["legging"], "fields": ["nome"] } },
+            { "id": "short", "label": "Short", "emoji": "🩳", "profileWeights": { "movimento": 1 }, "match": { "keywords": ["short"], "fields": ["nome", "tags"] } },
+            { "id": "top", "label": "Top", "emoji": "🎽", "profileWeights": { "forca": 1 }, "match": { "keywords": ["top", "cropped"], "fields": ["nome", "tags"] } },
+            { "id": "conjunto", "label": "Conjunto completo", "emoji": "👯‍♀️", "profileWeights": { "estilo": 1 }, "match": { "keywords": ["conjunto"], "fields": ["nome"] } },
+            { "id": "sugestoes", "label": "Quero sugestões", "emoji": "✨", "profileWeights": {}, "match": {} }
+          ]
+        },
+        {
+          "id": "valor",
+          "title": "O que mais valoriza?",
+          "tieBreakPriority": 2,
+          "options": [
+            { "id": "conforto", "label": "Conforto", "emoji": "🌿", "profileWeights": { "equilibrio": 2 }, "match": { "keywords": ["confort"] } },
+            { "id": "sustentacao", "label": "Sustentação", "emoji": "🛡️", "profileWeights": { "forca": 2 }, "match": { "keywords": ["sustentacao", "bojo"] } },
+            { "id": "cobertura", "label": "Cobertura do tecido", "emoji": "🙈", "profileWeights": { "forca": 1, "equilibrio": 1 }, "match": {}, "tip": "Para conferir se o tecido fica transparente, faça o teste do agachamento em frente ao espelho com luz forte." },
+            { "id": "liberdade", "label": "Liberdade de movimento", "emoji": "🤸‍♀️", "profileWeights": { "movimento": 2 }, "match": { "keywords": ["elastano"] } }
+          ]
+        },
+        {
+          "id": "estilo",
+          "title": "Qual seu estilo?",
+          "tieBreakPriority": 0,
+          "options": [
+            { "id": "minimalista", "label": "Minimalista", "emoji": "🤍", "profileWeights": { "equilibrio": 1 }, "match": { "colorFamily": "neutras" } },
+            { "id": "colorido", "label": "Colorido", "emoji": "🌈", "profileWeights": { "estilo": 2 }, "match": { "colorFamily": "vibrantes" } },
+            { "id": "esportivo", "label": "Esportivo", "emoji": "👟", "profileWeights": { "forca": 1 }, "match": {} },
+            { "id": "elegante", "label": "Elegante", "emoji": "💎", "profileWeights": { "estilo": 1 }, "match": {} }
+          ]
+        },
+        {
+          "id": "tamanho",
+          "title": "Qual tamanho costuma vestir?",
+          "tieBreakPriority": 0,
+          "options": [
+            { "id": "P", "label": "P", "profileWeights": {}, "match": { "size": "P" } },
+            { "id": "M", "label": "M", "profileWeights": {}, "match": { "size": "M" } },
+            { "id": "G", "label": "G", "profileWeights": {}, "match": { "size": "G" } },
+            { "id": "GG", "label": "GG", "profileWeights": {}, "match": { "size": "GG" } },
+            { "id": "duvida", "label": "Tenho dúvidas", "emoji": "📏", "profileWeights": {}, "match": {} }
+          ]
+        }
+      ],
+      "profiles": [
+        {
+          "id": "forca",
+          "emoji": "🏋️‍♀️",
+          "title": "Força e Sustentação",
+          "description": "Treino puxado pede peça firme. Você precisa de sustentação no top e de um short que não sobe nem incomoda.",
+          "tips": [
+            "Para musculação, prefira tops com alças largas e faixa elástica embaixo do busto.",
+            "Shorts de cintura alta ficam no lugar durante agachamentos e levantamentos.",
+            "Faça o teste do agachamento no espelho, com boa luz, para conferir a cobertura do tecido.",
+            "Confira busto e quadril na tabela de medidas: peça de treino apertada demais incomoda."
+          ]
+        },
+        {
+          "id": "movimento",
+          "emoji": "🏃‍♀️",
+          "title": "Movimento Livre",
+          "description": "Corrida e treinos dinâmicos pedem peças que acompanham cada passada, sem limitar o movimento.",
+          "tips": [
+            "Para correr, procure sustentação na descrição do top.",
+            "Bolsos laterais ajudam a levar celular e chave sem pochete.",
+            "Shorts ciclista evitam atrito entre as coxas em treinos longos.",
+            "Leia a composição do tecido: elastano ajuda a peça a acompanhar o movimento."
+          ]
+        },
+        {
+          "id": "equilibrio",
+          "emoji": "🧘‍♀️",
+          "title": "Equilíbrio e Conforto",
+          "description": "Pilates, yoga e caminhada pedem conforto acima de tudo, sem nada apertando ou incomodando.",
+          "tips": [
+            "Em posturas invertidas, tops justos e cintura alta evitam que a roupa saia do lugar.",
+            "Prefira cós largo, que não marca a pele.",
+            "Tons neutros facilitam usar a peça também fora do treino.",
+            "Escolha o tamanho pela tabela de medidas, não só pelo tamanho que você costuma usar."
+          ]
+        },
+        {
+          "id": "estilo",
+          "emoji": "💖",
+          "title": "Fitness com Estilo",
+          "description": "Para você, roupa de treino também é look do dia: do treino ao café, sem trocar de roupa.",
+          "tips": [
+            "Conjuntos coloridos ficam lindos com tênis branco e acessórios simples.",
+            "Se tiver mais de um conjunto, troque o top de um com o short do outro para criar looks novos.",
+            "Uma jaqueta jeans ou camisa aberta transforma o conjunto em look casual.",
+            "Cores fortes pedem acessórios discretos."
+          ]
+        }
+      ],
+      "crossSell": { "productType": "inferior", "max": 2, "title": "Complete o look" },
+      "fullGuide": {
+        "sections": [
+          {
+            "title": "Cuidados com suas peças de treino",
+            "items": [
+              "Lave do avesso, em água fria, logo depois do treino.",
+              "Evite amaciante e alvejante.",
+              "Seque à sombra; evite secadora.",
+              "Guarde a peça seca e dobrada, sem pendurar pelo cós."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "canga",
+      "version": "2026-12-v1",
+      "category": "cangas",
+      "categoryLabel": "cangas",
+      "categoryUrl": "/produtos?categoria=cangas",
+      "title": "Minha canga, meus looks",
+      "recommendationsTitle": "Cangas que combinam com você",
+      "sizeQuestionId": null,
+      "questions": [
+        {
+          "id": "uso",
+          "title": "Como pretende utilizar sua canga?",
+          "tieBreakPriority": 2,
+          "options": [
+            { "id": "saia", "label": "Saia", "emoji": "👗", "profileWeights": { "sofisticada": 2 }, "match": {} },
+            { "id": "vestido", "label": "Vestido", "emoji": "👘", "profileWeights": { "criativa": 2 }, "match": {} },
+            { "id": "areia", "label": "Sobre a areia", "emoji": "🏖️", "profileWeights": { "tropical": 2 }, "match": {} },
+            { "id": "saida", "label": "Saída de praia", "emoji": "🌴", "profileWeights": { "minimal": 2 }, "match": {} },
+            { "id": "aprender", "label": "Quero aprender", "emoji": "🎀", "profileWeights": { "criativa": 2 }, "match": {} }
+          ]
+        },
+        {
+          "id": "estilo",
+          "title": "Qual estilo prefere?",
+          "tieBreakPriority": 3,
+          "options": [
+            { "id": "tropical", "label": "Tropical", "emoji": "🌺", "profileWeights": { "tropical": 2 }, "match": { "keywords": ["tropical", "pompo", "passaro", "tucano"] } },
+            { "id": "minimalista", "label": "Minimalista", "emoji": "🤍", "profileWeights": { "minimal": 2 }, "match": { "keywords": ["preto e branco", "liso"], "colorFamily": "neutras" } },
+            { "id": "sofisticado", "label": "Sofisticado", "emoji": "💎", "profileWeights": { "sofisticada": 2 }, "match": { "keywords": ["franja", "viscose", "artesanal"] } },
+            { "id": "colorido", "label": "Colorido", "emoji": "🌈", "profileWeights": { "tropical": 1, "criativa": 1 }, "match": { "keywords": ["colorid", "multicolor"], "colorFamily": "estampadas" } }
+          ]
+        },
+        {
+          "id": "combinar",
+          "title": "Com qual peça deseja combinar?",
+          "tieBreakPriority": 0,
+          "options": [
+            { "id": "biquini", "label": "Biquíni", "emoji": "👙", "profileWeights": {}, "match": { "crossSellCategories": ["biquinis"] } },
+            { "id": "maio", "label": "Maiô", "emoji": "🩱", "profileWeights": {}, "match": { "crossSellCategories": ["maios"] } },
+            { "id": "ambos", "label": "Ambos", "emoji": "👯‍♀️", "profileWeights": {}, "match": { "crossSellCategories": ["biquinis", "maios"] } },
+            { "id": "nao_sei", "label": "Ainda não sei", "emoji": "🤔", "profileWeights": {}, "match": { "crossSellCategories": ["biquinis", "maios"] } }
+          ]
+        },
+        {
+          "id": "ocasiao",
+          "title": "Qual ocasião?",
+          "tieBreakPriority": 1,
+          "options": [
+            { "id": "praia", "label": "Praia", "emoji": "🏖️", "profileWeights": { "tropical": 1 }, "match": {} },
+            { "id": "piscina", "label": "Piscina", "emoji": "🏊‍♀️", "profileWeights": { "minimal": 1 }, "match": {} },
+            { "id": "resort", "label": "Resort", "emoji": "🌴", "profileWeights": { "sofisticada": 1 }, "match": {} },
+            { "id": "passeio", "label": "Passeio de verão", "emoji": "🌞", "profileWeights": { "criativa": 1 }, "match": {} }
+          ]
+        },
+        {
+          "id": "aprender",
+          "title": "O que gostaria de aprender?",
+          "tieBreakPriority": 0,
+          "options": [
+            { "id": "amarracoes", "label": "Novas amarrações", "emoji": "🎀", "profileWeights": { "criativa": 1 }, "match": {} },
+            { "id": "cores", "label": "Combinações de cores", "emoji": "🎨", "profileWeights": { "minimal": 1 }, "match": {} },
+            { "id": "looks", "label": "Looks completos", "emoji": "👗", "profileWeights": { "sofisticada": 1 }, "match": {} },
+            { "id": "todas", "label": "Todas as opções", "emoji": "✨", "profileWeights": { "criativa": 1 }, "match": {} }
+          ]
+        }
+      ],
+      "profiles": [
+        {
+          "id": "tropical",
+          "emoji": "🌺",
+          "title": "Tropical Vibrante",
+          "description": "Você é pura energia de verão: cor, alegria e aquele look que aparece de longe na areia.",
+          "tips": [
+            "Canga estampada combina com biquíni ou maiô liso na cor mais forte da estampa.",
+            "Estique a canga na areia com o lado estampado para cima e prenda as pontas com chinelo ou bolsa se ventar.",
+            "Pompons e franjas ficam mais bonitos com a canga amarrada como saia, deixando o acabamento à mostra.",
+            "Acessórios de palha e dourado completam o clima tropical."
+          ]
+        },
+        {
+          "id": "minimal",
+          "emoji": "🕊️",
+          "title": "Leve e Minimalista",
+          "description": "Elegância sem esforço. Tons claros, estampas discretas e amarrações simples combinam com o seu jeito tranquilo de curtir o verão.",
+          "tips": [
+            "Canga em preto e branco ou tons claros combina com biquínis de qualquer cor.",
+            "A amarração de saída de praia lateral é rápida e fica elegante.",
+            "Uma cor só no look (biquíni e canga no mesmo tom) deixa o visual sofisticado.",
+            "Dobre a canga em quatro para guardar na bolsa sem amassar demais."
+          ]
+        },
+        {
+          "id": "sofisticada",
+          "emoji": "🌴",
+          "title": "Sofisticada de Resort",
+          "description": "Você leva a canga da areia ao almoço sem perder a elegância. Saia longa, bons acabamentos e acessórios na medida.",
+          "tips": [
+            "A saia longa amarrada na lateral vai da piscina ao restaurante do resort.",
+            "Combine com sandália rasteira e um brinco marcante.",
+            "Franjas e acabamentos artesanais pedem um biquíni ou maiô liso.",
+            "Prefira tecidos leves para a canga cair bem como saia."
+          ]
+        },
+        {
+          "id": "criativa",
+          "emoji": "🎀",
+          "title": "Criativa das Amarrações",
+          "description": "Para você, uma canga vale por vários looks: saia, vestido, saída de praia e o que mais a criatividade mandar.",
+          "tips": [
+            "Treine as amarrações em casa, na frente do espelho, antes de ir para a praia.",
+            "O mesmo vestido frente única muda de cara com a canga dobrada ao meio ou aberta.",
+            "Nós duplos seguram melhor a amarração na hora de entrar no mar.",
+            "Monte três looks com a mesma canga para levar menos peças na viagem."
+          ]
+        }
+      ],
+      "crossSell": { "categories": ["biquinis", "maios"], "max": 2, "title": "Biquínis e maiôs para combinar" },
+      "fullGuide": {
+        "sections": [
+          {
+            "title": "Amarração: saia longa",
+            "showWhen": [{ "questionId": "uso", "optionIds": ["saia", "aprender"] }, { "questionId": "aprender", "optionIds": ["amarracoes", "todas"] }],
+            "items": [
+              "Segure a canga na horizontal atrás do corpo, na altura da cintura.",
+              "Traga as duas pontas para a frente e cruze.",
+              "Amarre com um nó duplo na lateral do quadril e ajuste a abertura."
+            ]
+          },
+          {
+            "title": "Amarração: saia curta",
+            "showWhen": [{ "questionId": "uso", "optionIds": ["saia", "aprender"] }, { "questionId": "aprender", "optionIds": ["amarracoes", "todas"] }],
+            "items": [
+              "Dobre a canga ao meio no sentido do comprimento.",
+              "Envolva o quadril com a dobra para baixo.",
+              "Amarre as pontas na lateral com um nó firme."
+            ]
+          },
+          {
+            "title": "Amarração: vestido tomara que caia",
+            "showWhen": [{ "questionId": "uso", "optionIds": ["vestido", "aprender"] }, { "questionId": "aprender", "optionIds": ["amarracoes", "todas"] }],
+            "items": [
+              "Envolva o corpo com a canga na altura do busto, de trás para a frente.",
+              "Puxe as duas pontas para o centro do peito.",
+              "Torça as pontas uma vez e amarre com um nó duplo."
+            ]
+          },
+          {
+            "title": "Amarração: vestido frente única",
+            "showWhen": [{ "questionId": "uso", "optionIds": ["vestido", "aprender"] }, { "questionId": "aprender", "optionIds": ["amarracoes", "todas"] }],
+            "items": [
+              "Segure a canga atrás do corpo, na altura das axilas.",
+              "Cruze as pontas na frente do busto e torça uma vez.",
+              "Leve as pontas para trás do pescoço e amarre."
+            ]
+          },
+          {
+            "title": "Amarração: saída de praia lateral",
+            "showWhen": [{ "questionId": "uso", "optionIds": ["saida", "aprender"] }, { "questionId": "aprender", "optionIds": ["amarracoes", "todas"] }],
+            "items": [
+              "Envolva o quadril deixando uma das pontas mais comprida.",
+              "Amarre as pontas na lateral do corpo.",
+              "Deixe a abertura do lado para caminhar com conforto."
+            ]
+          },
+          {
+            "title": "Na areia",
+            "showWhen": [{ "questionId": "uso", "optionIds": ["areia"] }],
+            "items": [
+              "Estique a canga com o lado estampado para cima.",
+              "Se ventar, prenda as pontas com chinelos, bolsa ou garrafa de água.",
+              "Na hora de ir embora, sacuda contra o vento para tirar a areia."
+            ]
+          },
+          {
+            "title": "Combinações de cores",
+            "showWhen": [{ "questionId": "aprender", "optionIds": ["cores", "todas"] }],
+            "items": [
+              "Canga estampada com biquíni ou maiô liso na cor mais forte da estampa.",
+              "Canga lisa ou neutra com biquíni estampado.",
+              "Tons terrosos combinam com dourado, palha e branco.",
+              "Preto e branco combina com qualquer cor vibrante."
+            ]
+          },
+          {
+            "title": "Looks completos",
+            "showWhen": [{ "questionId": "aprender", "optionIds": ["looks", "todas"] }],
+            "items": [
+              "Praia: canga amarrada como saia curta, biquíni e chapéu de palha.",
+              "Piscina: saída de praia lateral com maiô e chinelo.",
+              "Resort: saia longa com biquíni liso, sandália rasteira e brinco marcante.",
+              "Passeio de verão: canga como saia longa com regata branca."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

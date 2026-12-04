@@ -1,4 +1,42 @@
 import axios from './axiosClient';
+import { getCachedProducts, setCachedProducts, invalidateProductCache } from '../utils/productCache';
+import { LIMITE_UPLOAD_MB } from '../utils/variantMapper';
+
+/**
+ * Extrai o objeto File de uma entrada de `files`. Aceita tanto instâncias de
+ * `File` diretas quanto as entradas produzidas por `serializeToApi`
+ * (`{ file, cor, imagemIndex }`).
+ *
+ * @param {File|{file?: File}} fileEntry
+ * @returns {File|undefined}
+ */
+const getFileFromEntry = (fileEntry) =>
+  fileEntry instanceof File ? fileEntry : fileEntry?.file;
+
+/**
+ * Valida que a soma dos tamanhos dos novos arquivos de imagem não excede
+ * LIMITE_UPLOAD_MB (Req 5.4). Caso exceda, lança um `Error` com mensagem
+ * orientando o Administrador a reduzir as imagens — capturada e exibida pela
+ * página que chama `createProduct`/`updateProduct`.
+ *
+ * Compartilhado por `createProduct` e `updateProduct` para evitar duplicação.
+ *
+ * @param {Array<File|{file?: File}>} files
+ * @throws {Error} quando o total excede LIMITE_UPLOAD_MB.
+ */
+const assertUploadWithinLimit = (files = []) => {
+  const totalSize = (files || []).reduce((sum, fileEntry) => {
+    const file = getFileFromEntry(fileEntry);
+    return file ? sum + file.size : sum;
+  }, 0);
+
+  if (totalSize > LIMITE_UPLOAD_MB * 1024 * 1024) {
+    throw new Error(
+      `Total de imagens muito grande (${(totalSize / 1024 / 1024).toFixed(1)}MB). ` +
+      `Máximo permitido: ${LIMITE_UPLOAD_MB}MB. Reduza o número ou tamanho das imagens.`
+    );
+  }
+};
 
 // API base URL (configurable via REACT_APP_API_BASE_URL).
 const rawApiBaseUrl = process.env.REACT_APP_API_BASE_URL;
@@ -36,13 +74,18 @@ const normalizeProductsResponse = (data) => {
   };
 };
 
-// Função para buscar todos os produtos com paginação
+// Função para buscar todos os produtos com paginação (com cache)
 export const getProducts = async (page = 0, size = 8) => {
+  const cached = getCachedProducts(page, size);
+  if (cached) return cached;
+
   try {
     const response = await axios.get(`${API_BASE_URL}/produtos/all`, {
       params: { page, size }
     });
-    return normalizeProductsResponse(response.data);
+    const normalized = normalizeProductsResponse(response.data);
+    setCachedProducts(page, size, normalized);
+    return normalized;
   } catch (error) {
     console.error('Erro ao buscar produtos:', error);
     throw error;
@@ -60,14 +103,17 @@ export const getProducts = async (page = 0, size = 8) => {
  */
 export const createProduct = async (productData, files = []) => {
   try {
+    // Bloqueia o envio quando a soma dos arquivos excede LIMITE_UPLOAD_MB (Req 5.4).
+    assertUploadWithinLimit(files);
+
     const formData = new FormData();
-    
-    // Adiciona o objeto JSON do produto
+
+    // Adiciona o objeto JSON do produto (dados gerais + variacoes).
     formData.append('productData', JSON.stringify(productData));
 
-    // Adiciona os arquivos de imagem
+    // Adiciona os novos arquivos de imagem (aceita File direto ou { file }).
     files.forEach((fileEntry) => {
-      const file = fileEntry instanceof File ? fileEntry : fileEntry?.file;
+      const file = getFileFromEntry(fileEntry);
       if (file) {
         formData.append('files', file);
       }
@@ -78,6 +124,7 @@ export const createProduct = async (productData, files = []) => {
         // Content-Type será automaticamente definido como multipart/form-data
       }
     });
+    invalidateProductCache();
     return response.data;
   } catch (error) {
     console.error('Erro ao criar produto:', error);
@@ -104,13 +151,24 @@ export const getProductById = async (productId) => {
  */
 export const updateProduct = async (productId, updatedProductData, files = []) => {
   try {
+    // Ensure ativo is always an explicit boolean — never omitted or coerced
+    const payload = {
+      ...updatedProductData,
+      ativo: updatedProductData.ativo === true || updatedProductData.ativo === false
+        ? updatedProductData.ativo
+        : false
+    };
+
     // Se há novos arquivos, usa FormData
     if (files && files.length > 0) {
+      // Mesmo bloqueio de limite total aplicado na criação (Req 5.4).
+      assertUploadWithinLimit(files);
+
       const formData = new FormData();
-      formData.append('productData', JSON.stringify(updatedProductData));
-      
+      formData.append('productData', JSON.stringify(payload));
+
       files.forEach((fileEntry) => {
-        const file = fileEntry instanceof File ? fileEntry : fileEntry?.file;
+        const file = getFileFromEntry(fileEntry);
         if (file) {
           formData.append('files', file);
         }
@@ -121,15 +179,17 @@ export const updateProduct = async (productId, updatedProductData, files = []) =
           // Content-Type será automaticamente definido como multipart/form-data
         }
       });
+      invalidateProductCache();
       return response.data;
     }
 
     // Sem novos arquivos, envia JSON direto
-    const response = await axios.put(`${API_BASE_URL}/produtos/${productId}`, updatedProductData, {
+    const response = await axios.put(`${API_BASE_URL}/produtos/${productId}`, payload, {
       headers: {
         'Content-Type': 'application/json'
       }
     });
+    invalidateProductCache();
     return response.data;
   } catch (error) {
     console.error(`Erro ao atualizar produto com ID ${productId}:`, error);
@@ -141,9 +201,33 @@ export const updateProduct = async (productId, updatedProductData, files = []) =
 export const deleteProduct = async (productId) => {
   try {
     await axios.delete(`${API_BASE_URL}/produtos/${productId}`);
+    invalidateProductCache();
     return true;
   } catch (error) {
     console.error(`Erro ao deletar produto com ID ${productId}:`, error);
+    throw error;
+  }
+};
+
+// Reviews
+export const addReview = async (productId, reviewData) => {
+  try {
+    const response = await axios.post(`${API_BASE_URL}/produtos/${productId}/reviews`, reviewData, {
+      headers: { 'Content-Type': 'application/json' }
+    });
+    return response.data;
+  } catch (error) {
+    console.error(`Erro ao adicionar review ao produto ${productId}:`, error);
+    throw error;
+  }
+};
+
+export const deleteReview = async (productId, reviewId) => {
+  try {
+    await axios.delete(`${API_BASE_URL}/produtos/${productId}/reviews/${reviewId}`);
+    return true;
+  } catch (error) {
+    console.error(`Erro ao excluir review ${reviewId} do produto ${productId}:`, error);
     throw error;
   }
 };

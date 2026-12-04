@@ -1,3 +1,5 @@
+import { getImageUrl } from './imageUrl';
+
 const IMAGE_BASE_URL = process.env.REACT_APP_IMAGE_BASE_URL || '';
 
 const isAbsoluteUrl = (value) => /^https?:\/\//i.test(value);
@@ -13,15 +15,13 @@ export const resolveImageUrl = (value) => {
     return '';
   }
 
-  if (isAbsoluteUrl(value)) {
-    return value;
+  let resolved = value;
+
+  if (!isAbsoluteUrl(value) && IMAGE_BASE_URL) {
+    resolved = joinUrl(IMAGE_BASE_URL, value);
   }
 
-  if (!IMAGE_BASE_URL) {
-    return value;
-  }
-
-  return joinUrl(IMAGE_BASE_URL, value);
+  return getImageUrl(resolved);
 };
 
 export const pickImageUrl = (image) => {

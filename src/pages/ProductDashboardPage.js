@@ -6,6 +6,8 @@ import ProductFormModal from '../organisms/ProductFormModal/ProductFormModal';
 import ConfirmationModal from '../organisms/ConfirmationModal/ConfirmationModal';
 import { getProducts, getProductById, createProduct, updateProduct, deleteProduct } from '../api/productService';
 
+const PRODUTOS_POR_PAGINA = 20;
+
 const ProductDashboardPage = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [products, setProducts] = useState([]);
@@ -17,8 +19,7 @@ const ProductDashboardPage = () => {
   const [error, setError] = useState(null);
 
   const [page, setPage] = useState(0);
-  // eslint-disable-next-line no-unused-vars
-  const [pageSize, setPageSize] = useState(8);
+  const [pageSize] = useState(PRODUTOS_POR_PAGINA);
   const [totalPages, setTotalPages] = useState(0);
 
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
@@ -135,7 +136,9 @@ const ProductDashboardPage = () => {
       fetchProducts();
     } catch (err) {
       console.error("Erro ao salvar produto:", err.response?.data || err.message || err);
-      setError(err.response?.data?.message || 'Falha ao salvar produto.');
+      // Erros da API trazem `response.data.message`; erros lançados no cliente
+      // (ex.: limite de upload excedido — Req 5.4) trazem apenas `message`.
+      setError(err.response?.data?.message || err?.message || 'Falha ao salvar produto.');
     } finally {
       setIsSaving(false);
     }

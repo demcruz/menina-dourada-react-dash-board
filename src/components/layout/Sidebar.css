@@ -1,30 +1,34 @@
 /* Sidebar Component */
 .sidebar {
-  width: var(--sidebar-width);
+  width: var(--sidebar-width, 260px);
   height: 100vh;
+  height: 100dvh; /* dynamic viewport height — evita problema de barra de endereço mobile */
   background-color: var(--bg-secondary);
   border-right: 1px solid var(--border-primary);
   position: fixed;
   top: 0;
   left: 0;
-  z-index: var(--z-fixed);
+  z-index: var(--z-fixed, 200);
   transform: translateX(-100%);
-  transition: transform 0.3s ease;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-lg);
+  /* Evita que o conteúdo do sidebar fique atrás do overlay */
+  will-change: transform;
 }
 
 .sidebar--open {
   transform: translateX(0);
 }
 
+/* ── Header ── */
 .sidebar__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: var(--header-height);
-  padding: 0 var(--space-6);
+  height: var(--header-height, 60px);
+  padding: 0 var(--space-4, 1rem);
   border-bottom: 1px solid var(--border-primary);
   flex-shrink: 0;
 }
@@ -32,7 +36,7 @@
 .sidebar__brand {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-3, 0.75rem);
 }
 
 .sidebar__logo {
@@ -49,45 +53,48 @@
   font-size: var(--font-size-sm);
   letter-spacing: -0.025em;
   box-shadow: inset 0 0 0 1px var(--gold);
+  flex-shrink: 0;
 }
 
 .sidebar__brand-text {
   font-weight: 600;
   font-size: var(--font-size-base);
   color: var(--text-primary);
+  white-space: nowrap;
 }
 
+/* Botão fechar — grande e fácil de tocar no mobile */
 .sidebar__close {
-  display: none;
-  flex-direction: column;
-  justify-content: center;
+  display: flex;
   align-items: center;
-  width: 32px;
-  height: 32px;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   background: none;
   border: none;
   border-radius: var(--radius-md);
   cursor: pointer;
-  transition: background-color 0.15s ease;
-  gap: 3px;
+  color: var(--text-secondary);
+  font-size: 1.25rem;
+  line-height: 1;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
-.sidebar__close:hover {
+.sidebar__close:hover,
+.sidebar__close:active {
   background-color: var(--bg-hover);
+  color: var(--text-primary);
 }
 
-.sidebar__close-bar {
-  width: 16px;
-  height: 2px;
-  background-color: var(--text-secondary);
-  border-radius: 1px;
-  transition: all 0.15s ease;
-}
-
+/* ── Navigation ── */
 .sidebar__nav {
   flex: 1;
   overflow-y: auto;
-  padding: var(--space-4) 0;
+  overflow-x: hidden;
+  padding: var(--space-3, 0.75rem) 0;
+  -webkit-overflow-scrolling: touch;
 }
 
 .sidebar__menu {
@@ -100,12 +107,13 @@
   margin: 0;
 }
 
+/* Touch-friendly links — mínimo 48px de altura */
 .sidebar__menu-link {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-3, 0.75rem);
   width: 100%;
-  padding: var(--space-3) var(--space-6);
+  padding: var(--space-3, 0.75rem) var(--space-4, 1rem);
   background: none;
   border: none;
   border-left: 3px solid transparent;
@@ -115,8 +123,11 @@
   color: var(--text-secondary);
   text-decoration: none;
   cursor: pointer;
-  transition: all 0.15s ease;
-  min-height: 44px; /* Ensure touch target size */
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  min-height: 48px; /* WCAG touch target */
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
 }
 
 .sidebar__menu-link:hover {
@@ -125,7 +136,11 @@
   border-left-color: var(--border-secondary);
 }
 
-.sidebar__menu-link:focus {
+.sidebar__menu-link:active {
+  background-color: var(--accent-light);
+}
+
+.sidebar__menu-link:focus-visible {
   outline: none;
   background-color: var(--bg-hover);
   color: var(--text-primary);
@@ -146,9 +161,9 @@
 }
 
 .sidebar__menu-icon {
-  font-size: var(--font-size-base);
-  width: 20px;
-  height: 20px;
+  font-size: 1.125rem;
+  width: 22px;
+  height: 22px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -162,37 +177,23 @@
   text-overflow: ellipsis;
 }
 
-/* Desktop behavior */
+/* ── Desktop: sidebar é estático (parte do layout) ── */
 @media (min-width: 1024px) {
   .sidebar {
     position: static;
-    transform: translateX(0);
+    transform: translateX(0) !important;
     box-shadow: none;
+    height: 100vh;
   }
-  
+
   .sidebar__close {
     display: none;
   }
 }
 
-/* Mobile behavior */
-@media (max-width: 1023px) {
-  .sidebar__close {
-    display: flex;
-  }
-  
-  .sidebar__header {
-    padding: 0 var(--space-4);
-  }
-  
-  .sidebar__menu-link {
-    padding: var(--space-3) var(--space-4);
-  }
-}
-
-/* Small mobile adjustments */
-@media (max-width: 640px) {
+/* ── Telas muito pequenas ── */
+@media (max-width: 380px) {
   .sidebar {
-    width: min(var(--sidebar-width), 85vw);
+    width: 88vw;
   }
 }

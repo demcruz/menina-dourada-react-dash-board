@@ -21,11 +21,9 @@ const Modal = ({ children, isOpen, onClose }) => {
   }, [isOpen]); // Dependência: só roda quando isOpen muda
 
   const handleOverlayClick = (e) => {
-    // Fecha o modal APENAS se o clique for no fundo (overlay), não no conteúdo do modal.
-    // Isso evita que cliques dentro do formulário fechem o modal.
-    if (e.target.classList.contains('modal-overlay')) {
-      onClose();
-    }
+    // Não fecha o modal ao clicar no overlay.
+    // O modal só fecha pelos botões "Cancelar" ou "Salvar Produto".
+    e.stopPropagation();
   };
 
   return (

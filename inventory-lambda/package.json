@@ -1,0 +1,12 @@
+{
+  "name": "inventory-lambda",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Inventory management Lambda for Menina Dourada admin dashboard",
+  "main": "index.mjs",
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.0.0",
+    "@aws-sdk/lib-dynamodb": "^3.0.0",
+    "uuid": "^9.0.0"
+  }
+}

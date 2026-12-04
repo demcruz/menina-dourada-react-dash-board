@@ -1,0 +1,395 @@
+/* CadastroProdutoPage.css */
+
+/* ── Tabs ── */
+.cp-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid var(--border-primary, #e5e7eb);
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.cp-tab {
+  padding: 0.625rem 1.25rem;
+  background: none;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #6b7280;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.cp-tab:hover { color: #3b82f6; }
+.cp-tab.active {
+  color: #3b82f6;
+  border-bottom-color: #3b82f6;
+}
+
+/* ── Cards ── */
+.cp-card {
+  background: var(--bg-secondary, #fff);
+  border: 1px solid var(--border-primary, #e5e7eb);
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.cp-card-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 0.25rem;
+}
+
+.cp-card-subtitle {
+  font-size: 0.8125rem;
+  color: #6b7280;
+  margin: 0 0 1rem;
+}
+
+/* ── Form grid ── */
+.cp-form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.875rem;
+  margin-bottom: 0.875rem;
+}
+
+.cp-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cp-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #374151;
+}
+
+.cp-hint {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  margin-top: 0.125rem;
+}
+
+.cp-input {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  color: #1f2937;
+  background: #fff;
+  transition: border-color 0.2s;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.cp-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59,130,246,0.1);
+}
+
+.cp-select {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  color: #1f2937;
+  background: #fff;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.cp-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #374151;
+  cursor: pointer;
+  margin-top: 0.25rem;
+}
+
+.cp-checkbox-label input { accent-color: #3b82f6; }
+
+/* ── Simulador ── */
+.cp-simulator-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.cp-result-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.cp-result-label {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.cp-result-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.cp-result-value.green { color: #16a34a; }
+.cp-result-value.yellow { color: #d97706; }
+.cp-result-value.red { color: #dc2626; }
+
+/* ── Barra de margem ── */
+.cp-margin-bar-wrap { margin: 0.75rem 0 0.25rem; }
+
+.cp-margin-bar {
+  height: 10px;
+  background: #f3f4f6;
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.cp-margin-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.cp-margin-fill.green  { background: #16a34a; }
+.cp-margin-fill.yellow { background: #d97706; }
+.cp-margin-fill.red    { background: #dc2626; }
+
+.cp-margin-markers {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: #9ca3af;
+  margin-top: 0.25rem;
+}
+
+/* ── Composição empilhada ── */
+.cp-stack-bar {
+  display: flex;
+  height: 14px;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0.5rem 0 0.25rem;
+}
+
+.cp-stack-segment { height: 100%; transition: width 0.3s; }
+.cp-stack-segment.produto  { background: #3b82f6; }
+.cp-stack-segment.fixos    { background: #f59e0b; }
+.cp-stack-segment.percent  { background: #8b5cf6; }
+.cp-stack-segment.lucro    { background: #16a34a; }
+.cp-stack-segment.negativo { background: #dc2626; }
+
+.cp-stack-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+  color: #6b7280;
+  margin-top: 0.25rem;
+}
+
+.cp-stack-legend span { display: flex; align-items: center; gap: 0.25rem; }
+.cp-stack-legend i {
+  display: inline-block;
+  width: 10px; height: 10px;
+  border-radius: 2px;
+}
+
+/* ── Badge de status ── */
+.cp-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.cp-badge.green  { background: #dcfce7; color: #16a34a; }
+.cp-badge.yellow { background: #fef9c3; color: #92400e; }
+.cp-badge.red    { background: #fee2e2; color: #dc2626; }
+
+/* ── Impacto ── */
+.cp-impact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+
+.cp-impact-item {
+  border-radius: 0.5rem;
+  padding: 1rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cp-impact-item.red    { background: #fee2e2; }
+.cp-impact-item.yellow { background: #fef9c3; }
+.cp-impact-item.green  { background: #dcfce7; }
+
+.cp-impact-number {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.cp-impact-item.red    .cp-impact-number { color: #dc2626; }
+.cp-impact-item.yellow .cp-impact-number { color: #d97706; }
+.cp-impact-item.green  .cp-impact-number { color: #16a34a; }
+
+.cp-impact-label { font-size: 0.75rem; color: #6b7280; }
+
+/* ── Preview de margem no cadastro ── */
+.cp-preview-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  padding: 0.875rem 1rem;
+  margin-top: 0.5rem;
+}
+
+.cp-preview-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+.cp-preview-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  color: #6b7280;
+  padding: 0.15rem 0;
+}
+
+.cp-preview-row strong { color: #1f2937; }
+
+/* ── Tabela de produtos ── */
+.cp-products-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.cp-products-table th {
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.cp-products-table td {
+  padding: 0.625rem 0.75rem;
+  border-bottom: 1px solid #f3f4f6;
+  color: #374151;
+  vertical-align: middle;
+}
+
+.cp-products-table tr:last-child td { border-bottom: none; }
+.cp-products-table tr:hover td { background: #f9fafb; }
+
+/* ── Botões ── */
+.cp-btn-primary {
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+  border-radius: 0.375rem;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cp-btn-primary:hover { background: #2563eb; }
+.cp-btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.cp-btn-secondary {
+  background: #f3f4f6;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cp-btn-secondary:hover { background: #e5e7eb; }
+
+.cp-btn-row {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+/* ── Frete modo ── */
+.cp-frete-mode {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
+.cp-frete-option {
+  flex: 1;
+  min-width: 120px;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  background: #f9fafb;
+  font-size: 0.8rem;
+  color: #374151;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s;
+}
+
+.cp-frete-option.active {
+  border-color: #3b82f6;
+  background: #eff6ff;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+/* ── Empty state ── */
+.cp-empty {
+  text-align: center;
+  padding: 2rem;
+  color: #9ca3af;
+  font-size: 0.875rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .cp-form-row { grid-template-columns: 1fr; }
+  .cp-simulator-results { grid-template-columns: 1fr 1fr; }
+  .cp-impact-grid { grid-template-columns: 1fr; }
+  .cp-btn-row { flex-direction: column-reverse; }
+  .cp-btn-row button { width: 100%; }
+}

@@ -400,63 +400,41 @@ body {
 /* Product Grid */
 .products-grid {
     display: grid;
-    gap: var(--space-6);
-    justify-content: center;
+    gap: var(--space-4);
     width: 100%;
     margin: 0 auto;
+    grid-template-columns: repeat(2, 1fr);
 }
 
-/* Large Desktop (≥1440px) - 4 columns */
-@media (min-width: 1440px) {
+/* Large Desktop (≥1400px) - 5 columns */
+@media (min-width: 1400px) {
     .products-grid {
-        grid-template-columns: repeat(4, minmax(280px, 320px));
-        gap: var(--space-8);
-        max-width: 1400px;
+        grid-template-columns: repeat(5, 1fr);
+        gap: var(--space-4);
     }
 }
 
-/* Desktop (1024px - 1439px) - 3 columns */
-@media (min-width: 1024px) and (max-width: 1439px) {
+/* Desktop (1024px - 1399px) - 4 columns */
+@media (min-width: 1024px) and (max-width: 1399px) {
     .products-grid {
-        grid-template-columns: repeat(3, minmax(260px, 300px));
-        gap: var(--space-6);
-        max-width: 1000px;
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--space-4);
     }
 }
 
-/* Tablet Landscape (768px - 1023px) - 2 columns */
+/* Tablet Landscape (768px - 1023px) - 3 columns */
 @media (min-width: 768px) and (max-width: 1023px) {
     .products-grid {
-        grid-template-columns: repeat(2, minmax(240px, 1fr));
-        gap: var(--space-5);
-        max-width: 600px;
-    }
-}
-
-/* Tablet Portrait (481px - 767px) - 2 columns smaller */
-@media (min-width: 481px) and (max-width: 767px) {
-    .products-grid {
-        grid-template-columns: repeat(2, minmax(200px, 1fr));
-        gap: var(--space-4);
-        max-width: 500px;
-    }
-}
-
-/* Mobile Large (376px - 480px) - 1 column */
-@media (min-width: 376px) and (max-width: 480px) {
-    .products-grid {
-        grid-template-columns: 1fr;
-        gap: var(--space-4);
-        max-width: 350px;
-    }
-}
-
-/* Mobile Small (≤375px) - 1 column compact */
-@media (max-width: 375px) {
-    .products-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(3, 1fr);
         gap: var(--space-3);
-        max-width: 300px;
+    }
+}
+
+/* Tablet Portrait / Mobile (< 768px) - 2 columns */
+@media (max-width: 767px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-3);
     }
 }
 
@@ -503,13 +481,6 @@ body {
     font-size: var(--font-size-sm);
     text-align: center;
     padding: var(--space-8);
-}
-
-@media (max-width: 640px) {
-    .products-grid {
-        grid-template-columns: 1fr;
-        gap: var(--space-4);
-    }
 }
 
 /* Estilos gerais para formulários, seções etc. */
