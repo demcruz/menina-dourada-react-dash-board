@@ -8,6 +8,7 @@ import {
   uploadBannerImage,
 } from '../../api/bannerService';
 import './BannersPage.css';
+import { CTA_DESTINATIONS, initialCtaUrl } from './ctaDestinations';
 
 const MAX_BANNERS = 3;
 
@@ -182,8 +183,7 @@ function BannerFormModal({ initial, usedOrdens, onClose, onSaved }) {
     titulo:    initial?.titulo    || '',
     subtitulo: initial?.subtitulo || '',
     ctaText:   initial?.ctaText   || '',
-    ctaUrl:    initial?.ctaUrl    || '/produtos',
-    ctaUrlCustom: '',
+    ...initialCtaUrl(initial?.ctaUrl),
     trustSignal: initial?.trustSignal || '',
     imageOnly: initial?.imageOnly === true || initial?.imageOnly === 'true' || false,
     ordem:     initial?.ordem     || 1,
@@ -380,10 +380,10 @@ function BannerFormModal({ initial, usedOrdens, onClose, onSaved }) {
                 <div className="bm-field">
                   <label>{form.imageOnly ? 'Link do banner' : 'URL do botão'} <span>*</span></label>
                   <select value={form.ctaUrl} onChange={e => set('ctaUrl', e.target.value)}>
-                    <option value="/produtos">/produtos — Loja</option>
-                    <option value="/sobre">/sobre — Sobre Nós</option>
-                    <option value="/contato">/contato — Contato</option>
-                    <option value="__custom__">URL personalizada…</option>
+                    {CTA_DESTINATIONS.map((d) => (
+                      <option key={d.value} value={d.value}>{d.label}</option>
+                    ))}
+                    <option value="__custom__">URL personalizada… (ex.: produto específico)</option>
                   </select>
                   {form.ctaUrl === '__custom__' && (
                     <input
